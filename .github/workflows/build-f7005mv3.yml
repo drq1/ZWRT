@@ -6,7 +6,7 @@ on:
       extra_packages:
         description: 'Space-separated extra packages to include'
         required: false
-        default: 'luci-app-prism luci-theme-aerowrt luci-app-dae luci-i18n-dae-zh-cn luci-app-flowproxy luci-app-zte-iptv luci-app-zerotier luci-i18n-zerotier-zh-cn luci-app-fwupdate luci-app-lxc mcfast'
+        default: 'luci-app-prism luci-theme-aerowrt luci-app-homeproxy luci-i18n-homeproxy-zh-cn luci-app-zerotier luci-i18n-zerotier-zh-cn luci-app-wol luci-i18n-wol-zh-cn luci-app-ttyd luci-i18n-ttyd-zh-cn luci-app-fwupdate luci-app-zte-iptv zte-iptv-msd zte-iptv-omcproxy curl iperf3 htop'
 
 permissions:
   contents: read
@@ -53,11 +53,11 @@ jobs:
           CONFIG_PACKAGE_luci-i18n-base-zh-cn=y
           CONFIG_PACKAGE_luci-app-zte-pon=y
           EOF
-          for pkg in ${{ inputs.extra_packages || 'luci-app-prism luci-theme-aerowrt luci-app-dae luci-i18n-dae-zh-cn luci-app-flowproxy luci-app-zte-iptv luci-app-zerotier luci-i18n-zerotier-zh-cn luci-app-fwupdate luci-app-lxc mcfast' }}; do
+          for pkg in ${{ inputs.extra_packages || 'luci-app-prism luci-theme-aerowrt luci-app-homeproxy luci-i18n-homeproxy-zh-cn luci-app-zerotier luci-i18n-zerotier-zh-cn luci-app-wol luci-i18n-wol-zh-cn luci-app-ttyd luci-i18n-ttyd-zh-cn luci-app-fwupdate luci-app-zte-iptv zte-iptv-msd zte-iptv-omcproxy curl iperf3 htop' }}; do
             echo "CONFIG_PACKAGE_${pkg}=y" >> .config
           done
           make defconfig
-          grep -E "CONFIG_TARGET_zte_zx279133_DEVICE_zte_f7005mv3|CONFIG_PACKAGE_luci-app-prism|CONFIG_PACKAGE_luci-theme-aerowrt|CONFIG_PACKAGE_luci-app-dae|CONFIG_PACKAGE_luci-app-lxc|CONFIG_PACKAGE_mcfast" .config
+          grep -E "CONFIG_TARGET_zte_zx279133_DEVICE_zte_f7005mv3|CONFIG_PACKAGE_luci-app-prism|CONFIG_PACKAGE_luci-theme-aerowrt|CONFIG_PACKAGE_luci-app-homeproxy|CONFIG_PACKAGE_luci-app-zerotier|CONFIG_PACKAGE_luci-app-ttyd" .config
 
       - name: Download sources
         run: |
